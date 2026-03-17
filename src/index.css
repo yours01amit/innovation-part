@@ -1,0 +1,203 @@
+/* ===============================
+   Google Fonts
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap');
+
+
+/* ===============================
+   Tailwind Layers
+================================= */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/* ===============================
+   Base Styles
+================================= */
+
+@layer base {
+
+  html {
+    font-family: 'Inter', sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-gray-800 antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 600;
+  }
+
+}
+
+
+/* ===============================
+   Layout Utilities
+================================= */
+
+@layer components {
+
+  /* Main container */
+  .container-main {
+    @apply max-w-7xl mx-auto px-6 lg:px-8;
+  }
+
+  /* Section padding */
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+
+  /* Horizontal padding */
+  .container-padding {
+    @apply px-4 sm:px-6 lg:px-8;
+  }
+
+}
+
+
+/* ===============================
+   Text & Visual Utilities
+================================= */
+
+@layer components {
+
+  /* Gradient heading text */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary to-primary/70 bg-clip-text text-transparent;
+  }
+
+  /* Hover lift animation */
+  .hover-lift {
+    @apply transition-transform duration-300 hover:-translate-y-1;
+  }
+
+  /* Glow shadow */
+  .hover-glow {
+    @apply transition-all duration-300 hover:shadow-lg hover:shadow-primary/25;
+  }
+
+}
+
+
+/* ===============================
+   Animations
+================================= */
+
+/* Floating animation */
+
+@keyframes float {
+  0%,100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+
+/* Glow pulse animation */
+
+@keyframes pulse-glow {
+  0%,100% {
+    box-shadow: 0 0 0 0 rgba(227,30,36,0.7);
+  }
+  50% {
+    box-shadow: 0 0 20px 10px rgba(227,30,36,0.3);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s infinite;
+}
+
+
+/* ===============================
+   Scroll Reveal
+================================= */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+
+/* ===============================
+   Card Hover Effect
+================================= */
+
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
+}
+
+.card-hover:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 20px 40px -15px rgba(227,30,36,0.3);
+}
+
+
+/* ===============================
+   Gradient Border
+================================= */
+
+.gradient-border {
+
+  position: relative;
+
+  border: double 1px transparent;
+
+  background-image:
+    linear-gradient(#fff,#fff),
+    linear-gradient(to right,#E31E24,#FF6B6B);
+
+  background-origin: border-box;
+
+  background-clip: padding-box,border-box;
+
+}
+
+
+/* ===============================
+   Loading Spinner
+================================= */
+
+.spinner {
+
+  display: inline-block;
+
+  border: 3px solid rgba(227,30,36,0.1);
+
+  border-top-color: #E31E24;
+
+  border-radius: 50%;
+
+  width: 40px;
+
+  height: 40px;
+
+  animation: spin 0.8s linear infinite;
+
+}
+
+@keyframes spin {
+
+  to {
+    transform: rotate(360deg);
+  }
+
+}
